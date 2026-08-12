@@ -1,0 +1,45 @@
+/* DarkToggle — Dark Mode Stylesheet
+   Applied via content script, activated by class on <html> */
+
+html.darktoggle-active {
+  filter: invert(var(--dt-intensity, 90%)) hue-rotate(180deg) contrast(var(--dt-contrast, 105%)) brightness(var(--dt-brightness, 100%)) sepia(var(--dt-sepia, 0%));
+  background-color: #111 !important;
+}
+
+/* Reverse inversion for media elements so images/videos look normal */
+html.darktoggle-active img,
+html.darktoggle-active picture,
+html.darktoggle-active video,
+html.darktoggle-active canvas,
+html.darktoggle-active svg image,
+html.darktoggle-active [style*="background-image"],
+html.darktoggle-active iframe,
+html.darktoggle-active embed,
+html.darktoggle-active object,
+html.darktoggle-active map,
+html.darktoggle-active .mapboxgl-map,
+html.darktoggle-active .gm-style,
+html.darktoggle-active pre code,
+html.darktoggle-active .highlight,
+html.darktoggle-active .CodeMirror,
+html.darktoggle-active .monaco-editor {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+/* Fix specific elements that get double-inverted or look weird */
+html.darktoggle-active input,
+html.darktoggle-active textarea,
+html.darktoggle-active select {
+  background-color: #1a1a2e !important;
+  color: #e0e0e0 !important;
+  border-color: #333 !important;
+}
+
+html.darktoggle-active ::placeholder {
+  color: #888 !important;
+}
+
+/* Smooth transition */
+html.darktoggle-transition * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}

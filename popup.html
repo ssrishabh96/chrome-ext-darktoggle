@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DarkToggle</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-row">
+        <img src="icons/icon48.png" alt="DarkToggle" class="logo">
+        <div>
+          <h1>DarkToggle</h1>
+          <p class="subtitle">Universal Dark Mode</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-toggle">
+      <div class="toggle-info">
+        <span class="toggle-label">Dark Mode</span>
+        <span class="site-name" id="siteName">—</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="globalToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="site-toggle">
+      <div class="toggle-info">
+        <span class="toggle-label">This Site Only</span>
+        <span class="status-badge" id="siteStatus">Default</span>
+      </div>
+      <label class="switch switch-sm">
+        <input type="checkbox" id="siteToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Intensity</label>
+        <div class="range-row">
+          <input type="range" id="intensity" min="50" max="100" value="90">
+          <span class="range-value" id="intensityVal">90%</span>
+        </div>
+      </div>
+      <div class="control-group">
+        <label>Contrast</label>
+        <div class="range-row">
+          <input type="range" id="contrast" min="80" max="130" value="105">
+          <span class="range-value" id="contrastVal">105%</span>
+        </div>
+      </div>
+      <div class="control-group">
+        <label>Brightness</label>
+        <div class="range-row">
+          <input type="range" id="brightness" min="50" max="150" value="100">
+          <span class="range-value" id="brightnessVal">100%</span>
+        </div>
+      </div>
+      <div class="control-group">
+        <label>Sepia</label>
+        <div class="range-row">
+          <input type="range" id="sepia" min="0" max="50" value="0">
+          <span class="range-value" id="sepiaVal">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="actions">
+      <button id="resetBtn" class="btn btn-ghost" title="Reset to defaults">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+        Reset
+      </button>
+      <button id="whitelistBtn" class="btn btn-ghost" title="Whitelist this site">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span id="whitelistText">Whitelist</span>
+      </button>
+    </div>
+
+    <footer>
+      <p>🌙 DarkToggle v1.0.0 — No tracking, fully local</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
